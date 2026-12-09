@@ -1,6 +1,6 @@
 cask "nookat" do
-  version "0.1.10"
-  sha256 "4ec8aa3e08800f47752f01f1ee362a5e2957f7f987ad2d0749f709cbc90e0894"
+  version "0.1.11"
+  sha256 "a83d2224c8f7ee3a52a8252966b825269e29fce3bc374ff07a2a1dde2c774116"
 
   url "https://github.com/nookat-io/nookat/releases/download/v#{version}/Nookat_#{version}_universal.dmg"
   name "Nookat"
