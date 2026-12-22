@@ -11,9 +11,6 @@ brew install --cask nookat-io/tap/nookat
 Homebrew 6 and later load casks from taps outside Homebrew only after you trust them.
 Installing by the full name `nookat-io/tap/nookat` trusts this one cask, and after that the short name `nookat` works.
 
-Nookat is not notarized by Apple yet, so macOS blocks its first launch.
-Allow it once as the [Nookat README](https://github.com/nookat-io/nookat#macos-first-launch) describes.
-
 ## Upgrade
 
 ```sh
