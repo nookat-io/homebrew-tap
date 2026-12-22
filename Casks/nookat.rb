@@ -26,10 +26,4 @@ cask "nookat" do
         "~/Library/Preferences/io.nookat.plist",
         "~/Library/WebKit/io.nookat",
       ]
-
-  caveats <<~EOS
-    Nookat is not notarized by Apple yet, so macOS blocks its first launch.
-    To allow it once, see:
-      https://github.com/nookat-io/nookat#macos-first-launch
-  EOS
 end
