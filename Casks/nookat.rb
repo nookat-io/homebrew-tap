@@ -19,6 +19,11 @@ cask "nookat" do
   uninstall quit: "io.nookat"
 
   zap launchctl: "Nookat",
+      script:    {
+        executable:   "/usr/bin/pkill",
+        args:         ["-f", "/[.]nookat/vm/|/colima daemon start nookat"],
+        must_succeed: false,
+      },
       trash:     [
         "~/.nookat",
         "~/Library/Application Support/io.nookat",
@@ -26,4 +31,10 @@ cask "nookat" do
         "~/Library/Preferences/io.nookat.plist",
         "~/Library/WebKit/io.nookat",
       ]
+
+  caveats <<~EOS
+    To remove Nookat Engine together with its connection to your terminal,
+    use Settings > Engine > Remove from this Mac in Nookat before you run
+      brew uninstall --zap nookat
+  EOS
 end
