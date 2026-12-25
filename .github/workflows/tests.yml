@@ -47,6 +47,21 @@ jobs:
 
       - run: brew test-bot --only-casks --testing-casks=nookat-io/tap/nookat
 
+      - name: Check that a zap stops Nookat Engine and no other Colima
+        run: |
+          brew install --cask nookat-io/tap/nookat
+          mkdir -p ~/.nookat/vm
+          stand_in='while :; do sleep 1; done'
+          limactl="$HOME/.nookat/engine/bin/limactl"
+          sh -c "$stand_in" "$limactl" hostagent --pidfile "$HOME/.nookat/vm/_lima/colima-nookat/ha.pid" & nookat_engine=$!
+          sh -c "$stand_in" "$HOME/.nookat/engine/bin/colima" daemon start nookat --inotify & file_watcher=$!
+          sh -c "$stand_in" "$limactl" hostagent --pidfile "$HOME/.colima/_lima/colima/ha.pid" & colima_of_the_user=$!
+          brew uninstall --cask --zap nookat
+          if kill -0 "$nookat_engine"; then exit 1; fi
+          if kill -0 "$file_watcher"; then exit 1; fi
+          kill "$colima_of_the_user"
+          test ! -e ~/.nookat
+
   install-as-a-user:
     if: github.event_name != 'pull_request'
     needs: test-bot
